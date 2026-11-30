@@ -1,7 +1,7 @@
 {
   "name": "leashpay",
   "version": "1.0.0",
-  "description": "Autonomous payout agent on Celo mainnet, on an on-chain leash (Textile FX USD\u20ae->IDRX + AgentLeash caps/STOP).",
+  "description": "Autonomous payout agent on Celo mainnet, on an on-chain leash (Textile FX USD₮->IDRX + AgentLeash caps/STOP).",
   "directories": {
     "test": "test"
   },
@@ -13,6 +13,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
     "@celo/attribution-tags": "^0.7.0",
     "solc": "^0.8.39",
     "viem": "^2.58.8"

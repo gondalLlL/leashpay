@@ -130,6 +130,18 @@ async function setStopped(flag) {
   return hash;
 }
 
+async function setAgent() {
+  const { owner } = loadKeys();
+  const { leash } = deployment();
+  const target = process.argv[3];
+  const { hash } = await sendTagged(owner, {
+    to: leash,
+    data: encodeFunctionData({ abi: leashArtifact.abi, functionName: 'setAgent', args: [target] }),
+  });
+  saveDeployment({ leashAgent: target, leashAgentTx: hash });
+  console.log(JSON.stringify({ agent: target, tx: hash }));
+}
+
 async function fundAgentCelo() {
   const { owner, agent } = loadKeys();
   const amount = BigInt(process.argv[3]);
@@ -146,7 +158,8 @@ async function main() {
   if (cmd === 'stop') return setStopped(true);
   if (cmd === 'unstop') return setStopped(false);
   if (cmd === 'fund-agent-celo') return fundAgentCelo();
-  console.error('usage: owner.js <deploy-leash|configure|register-agent|set-agent-wallet|stop|unstop|fund-agent-celo>');
+  if (cmd === 'set-agent') return setAgent();
+  console.error('usage: owner.js <deploy-leash|configure|register-agent|set-agent-wallet|stop|unstop|fund-agent-celo|set-agent>');
   process.exit(2);
 }
 
