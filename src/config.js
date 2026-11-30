@@ -2,7 +2,7 @@
 
 // LeashPay — shared configuration. All addresses are Celo mainnet (42220).
 
-const CELO_RPC = process.env.CELO_RPC || 'https://forno.celo.org';
+const CELO_RPC = process.env.CELO_RPC || 'https://celo.drpc.org'; // forno.celo.org times out from our sandbox; 1rpc.io/celo also works
 const CHAIN_ID = 42220;
 
 const TOKENS = {
