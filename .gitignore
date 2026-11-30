@@ -1,0 +1,5 @@
+node_modules/
+audit-log.jsonl
+STOP
+*.key
+keys/
